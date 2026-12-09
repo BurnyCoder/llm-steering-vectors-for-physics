@@ -136,7 +136,7 @@ The whole sweep is reported, not only the best row. On a small subset a single b
 | Baseline | Unsteered model, same prompts and decoding | ✅ run | The reference accuracy |
 | Method | Correct-minus-incorrect vector, 3 layers × 4 multipliers | ✅ run (smoke scale) | Does adding v_ℓ raise accuracy? |
 | Ablation (built into the sweep) | Layer location ℓ ∈ {6, 12, 18}; dose α ∈ {0.5, 1, 1.5, 2} | ✅ run | Where in the network, and how strong |
-| Determinism check | Partial rerun with an identical config | ✅ run | Run-to-run reproducibility |
+| Determinism check | Partial rerun with identical protocol settings (only artifact file names differ) | ✅ run | Run-to-run reproducibility |
 | Random-direction control | Random vector with the same norm as v_ℓ | ⬜ not run | Is any effect specific to the direction, or caused by any perturbation of this size? |
 | Shuffled-label control | Vector from randomly relabeled pairs | ⬜ not run | Does the correctness label matter? |
 | Sign-flip ablation | Apply −v_ℓ | ⬜ not run | Does the opposite direction hurt? |
@@ -343,9 +343,32 @@ flowchart TB
 3. **A missing answer counts as wrong.** The official scripts substitute a random option, which adds an expected 1/(number of options) of a correct answer per answer-less item. This choice penalizes conditions that produce many answer-less outputs.
 4. **Second extraction pattern.** The official pattern `.*[aA]nswer:\s*([A-J])` returns the *last* "Answer: X" in the text. Ours, `[Aa]nswer:\s*([A-J])` with `re.search`, returns the *first*. The first and third patterns match the official ones.
 
+### Known confounds
+
+Four design choices could produce or mask an effect independently of "correctness": the tiny validation pool, cross-question pairs, the last-token read right after the answer letter, and the raw-text vs. chat-template mismatch. They are explained in [Limitations](#limitations) items 2–5, and the planned ablations that remove them are in the [to-do list](#to-do--roadmap).
+
 ## What happens when you run it
 
-`uv run physics-steering` runs six logged phases (`phases.py`). Every prompt, completion, and steering-library input goes to the terminal and to `artifacts/logs/run_<timestamp>.log`.
+`uv run physics-steering` runs six logged phases (`phases.py`). Every prompt, completion, and steering-library input goes to the terminal and to `artifacts/logs/run_<timestamp>.log`. The whole protocol is a few readable calls in `main.py` (logging lines omitted):
+
+```python
+config = ExperimentConfig()
+configure_logging(config)
+
+model_bundle = phase_1_model_setup(config)
+benchmark_splits = phase_2_benchmark_setup(config)
+training_pairs = phase_3_contrast_pair_setup(config, model_bundle, benchmark_splits)
+
+baseline = phase_4_baseline_evaluation(config, model_bundle, benchmark_splits)
+steered_results = phase_5_steering_sweep(
+    config,
+    model_bundle,
+    benchmark_splits,
+    training_pairs,
+)
+
+phase_6_report(config, [baseline, *steered_results])
+```
 
 1. **Phase 1, model setup.** Seeds the RNGs, loads the tokenizer and model, and logs `Decoder hook template: model.layers.{num}`.
 2. **Phase 2, benchmark setup.** Downloads MMLU-Pro, filters physics, applies `max_test_examples`, and logs the split sizes.
@@ -430,7 +453,7 @@ If the source log `artifacts/logs/latest_2.log` exists locally, the command re-e
 | `artifacts/logs/run_<timestamp>.log` | no | The full run log: config, every prompt and completion, the steering-library inputs, scores |
 | `artifacts/steering_vectors/*.pt` | no | One trained vector per layer |
 | `artifacts/reports/results_<timestamp>.{md,csv}` | no | The final table, as printed |
-| `results/smoke_20260601/` | **yes** | Curated results: `per_item.csv`, `conditions.csv`, `run_metadata.json`, `examples.json`, `completion_snippets.json` |
+| `results/smoke_20260601/` | **yes** | Curated results: `per_item.csv`, `conditions.csv`, `run_metadata.json`, `examples.json`, `completion_snippets.json`, and a generated `README.md` with provenance |
 | `docs/figures/` | **yes** | All figures, the poster, the X/Twitter image, and the GIF |
 | `docs/index.html`, `docs/data/results.json` | **yes** | The interactive GitHub Pages site |
 
@@ -511,7 +534,7 @@ The detailed role of every module, with "local function / global role" notes, is
 
 ## Limitations
 
-1. **Tiny sample.** Only `max_test_examples` test questions were evaluated (see the run-facts table). No difference between conditions is statistically detectable (see the findings above), and the Wilson intervals span most of [0, 1]. For context, the Qwen2.5 report gives 15.0 for this model on the full MMLU-Pro under the official 5-shot protocol, across all subjects ([Qwen2.5 Technical Report, Table 10](https://arxiv.org/abs/2412.15115)). Our few-question physics baseline cannot be compared with that number.
+1. **Tiny sample.** Only `max_test_examples` test questions were evaluated (see the run-facts table). No difference between conditions is statistically detectable (see the findings above), and the Wilson intervals span most of [0, 1]. For context, the Qwen2.5 report gives 15.0 for Qwen2.5-0.5B-Instruct on MMLU-Pro across all subjects ([Qwen2.5 Technical Report, Table 10](https://arxiv.org/abs/2412.15115)). The report states 5-shot prompting for its base-model MMLU-Pro evaluation but does not state the prompting protocol for this instruction-tuned table. Our few-question physics baseline cannot be compared with that number.
 2. **Tiny vector training set.** MMLU-Pro provides only 5 validation questions per category, and the correct samples came from only some of them (listed in the run-facts table). The vector may encode those questions' topics rather than "correctness".
 3. **Cross-question pairs.** Unlike CAA's matched prompts, a positive and a negative in one pair can answer different questions. Their difference mixes question content with correctness.
 4. **Last-token read.** The final token of a response sits right after the stated answer letter. The vector can therefore encode *which letter* was chosen rather than reasoning quality.
