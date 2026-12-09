@@ -323,7 +323,7 @@ Local function:
 - `main()` (console script `physics-steering-assets`) runs six phases:
   1. Extract `results/` from the run log, if the log is present.
   2. Load `results/`.
-  3. Summarize.
+  3. Summarize, then write `conditions.csv` and the provenance note `results/<run>/README.md`.
   4. Draw figures into `docs/figures/`.
   5. Rewrite the README sections between `<!-- BEGIN:name -->` / `<!-- END:name -->` markers.
   6. Write `docs/data/results.json` for the GitHub Pages site.
