@@ -222,7 +222,7 @@ What the examples show:
 ![Paper-style pipeline: offline vector construction on the validation split, and online steered evaluation on the test split](docs/figures/architecture.png)
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph P1["Phase 1-2: setup"]
         M["Load Qwen2.5-0.5B-Instruct<br/>infer hook path model.layers.N"]
         D["Load MMLU-Pro, filter physics<br/>validation and test splits"]
