@@ -7,6 +7,7 @@ from physics_steering_vectors.assets import (
     build_findings,
     load_records,
     render_item_table,
+    render_results_readme,
     render_results_table,
     replace_marked_section,
     split_question,
@@ -83,3 +84,25 @@ def test_split_question_extracts_question_and_options() -> None:
     question, options = split_question(prompt)
     assert question == "What is g?"
     assert options == ["A. 9.8", "B. 3.7"]
+
+
+def test_render_results_readme_states_provenance_and_replication() -> None:
+    metadata = {
+        "source_log": "latest_2.log",
+        "source_commit": "40a84d3",
+        "started_at": "2026-06-01 00:47:42",
+        "finished_at": "2026-06-01 03:50:11",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "test_rows_evaluated": 2,
+        "test_rows_available": 1299,
+        "replication": {"log": "rerun.log", "items_compared": 4, "identical_predictions": 4, "conditions_compared": 2},
+    }
+    text = render_results_readme(metadata, summarize_conditions(RECORDS))
+    assert text.startswith("# ")
+    assert "`latest_2.log`" in text and "`40a84d3`" in text  # Source run and code version.
+    assert "2026-06-01 00:47:42" in text and "Qwen/Qwen2.5-0.5B-Instruct" in text
+    assert "2 conditions" in text and "2 of 1,299" in text  # Counts come from metadata/summaries.
+    assert "4/4" in text and "`rerun.log`" in text  # Determinism check.
+    for name in ("per_item.csv", "conditions.csv", "run_metadata.json", "examples.json", "completion_snippets.json"):
+        assert f"`{name}`" in text
+    assert "physics-steering-assets" in text  # How to regenerate.
