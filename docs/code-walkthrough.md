@@ -22,7 +22,7 @@ Key dependencies:
 - `pandas`: result table formatting.
 - `requests`: fetch the official MMLU-Pro prompt template.
 - `tqdm`: progress bars.
-- `accelerate`: model device placement through `device_map="auto"`.
+- `accelerate`: model device placement through `device_map="auto"` (passed only when CUDA is available).
 - `pytest`: unit test runner for deterministic logic.
 - `matplotlib`, `scipy` (`analysis` group only): figures, Wilson intervals, and exact binomial tests
   for the results pipeline. They are not needed to run the experiment itself.
@@ -152,6 +152,10 @@ Local function:
   `skip_special_tokens=True`.
 - Applies steering through `SteeringVector.apply(model, multiplier=..., min_token_index=0)`, so the
   vector is added at every token position, prompt tokens included.
+- Inherits every decoding setting it does not pass to `generate()` from the checkpoint's
+  [`generation_config.json`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/generation_config.json),
+  which sets `repetition_penalty=1.1` (applied in both evaluation and mining) and `top_k=20`
+  (applied when mining samples with `do_sample=True`).
 
 Global role:
 - Provides the single completion path used by both activation collection and benchmark evaluation.

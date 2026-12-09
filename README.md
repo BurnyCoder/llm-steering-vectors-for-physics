@@ -126,7 +126,7 @@ The whole sweep is reported, not only the best row. On a small subset a single b
 
 - **Better:** nowhere. No setting scored above the unsteered model.
 - **About the same:** gentle steering (α = 0.5) at layers 6 and 18, and α = 1.5 at layer 18, matched the baseline score. They did not always get the *same* questions right, though: layer 18 at α = 0.5 traded one question for another (see the grid).
-- **Worse:** steering at layers 6 and 12 with α ≥ 1 got every question wrong. With α = 2 at layers 6 and 12, the model stopped producing an answer at all and repeated phrases until it was cut off.
+- **Worse:** steering at layers 6 and 12 with α ≥ 1 got every question wrong. With α = 2 at layers 6 and 12, the model stopped producing an answer at all and repeated phrases until it was cut off, even with the inherited repetition penalty of 1.1.
 - **Caveat:** at this sample size, "worse" and "the same" cannot be told apart statistically. The confidence intervals overlap for every condition.
 
 ### Method, baselines, controls, and ablations
@@ -311,10 +311,10 @@ flowchart LR
 1. **Model.** `Qwen/Qwen2.5-0.5B-Instruct` is loaded with `AutoTokenizer` and `AutoModelForCausalLM` (`torch_dtype="auto"`, and `device_map="auto"` when CUDA is available). `layers.py` infers the decoder-block hook path (`model.layers.{num}`) from the loaded module names.
 2. **Data.** [`TIGER-Lab/MMLU-Pro`](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro), filtered to `category == "physics"`. The validation split (5 questions per category in MMLU-Pro) is used **only** to build vectors. The test split is used **only** for evaluation, so there is no train/test overlap.
 3. **Prompt.** We use the official MMLU-Pro CoT instruction from [`cot_prompt_lib/initial_prompt.txt`](https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/main/cot_prompt_lib/initial_prompt.txt), then the question and options, zero-shot. The text is wrapped in the Qwen chat template. `Answer: Let's think step by step.` is pre-filled as the start of the assistant turn (`continue_final_message=True`).
-4. **Mining contrast data.** For each validation question we draw several unsteered samples (`do_sample=True`). The answer letter is extracted with a regex cascade adapted from the MMLU-Pro scripts (`answer is (X)` → `Answer: X` → last standalone letter). A sample is **positive** if the letter matches the gold answer, **negative** if it does not, and skipped if no letter is found.
+4. **Mining contrast data.** For each validation question we draw several unsteered samples (`do_sample=True`, with `top_k=20` inherited from the checkpoint, see step 7). The answer letter is extracted with a regex cascade adapted from the MMLU-Pro scripts (`answer is (X)` → `Answer: X` → last standalone letter). A sample is **positive** if the letter matches the gold answer, **negative** if it does not, and skipped if no letter is found.
 5. **Pairing.** The positive and negative pools are shuffled with a seed and zipped up to the size of the smaller pool. Each side's text is the raw training prompt concatenated with the response.
 6. **Vector.** `steering_vectors.train_steering_vector(..., layers=[ℓ], layer_type="decoder_block", read_token_index=-1)` records each text's final-token activation at layer ℓ. The library's default aggregator averages the positive-minus-negative differences. One vector is trained per layer and saved as a versioned `.pt` payload.
-7. **Steered evaluation.** Generation is greedy (`do_sample=False`) inside `SteeringVector.apply(model, multiplier=α, min_token_index=0)`, so α·v_ℓ is added at every position, prompt included. The baseline uses the identical code path with no hook. Generation stops at an EOS token, at a stop string (`\nQuestion:`, `\nHuman:`, `\nHumanity:`, `\nAssistant:`), or at `max_new_tokens`.
+7. **Steered evaluation.** Generation is greedy (`do_sample=False`) inside `SteeringVector.apply(model, multiplier=α, min_token_index=0)`, so α·v_ℓ is added at every position, prompt included. The baseline uses the identical code path with no hook. Generation stops at an EOS token, at a stop string (`\nQuestion:`, `\nHuman:`, `\nHumanity:`, `\nAssistant:`), or at `max_new_tokens`. Settings the code does not pass to `generate()` are inherited from the checkpoint's [`generation_config.json`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/generation_config.json): `repetition_penalty=1.1` applies in both evaluation and mining, and `top_k=20` applies only when sampling (mining). Its `temperature`/`top_p` are overridden while mining and unused in greedy evaluation.
 8. **Metric.** Accuracy is exact match between the extracted letter and the gold letter. A missing letter counts as wrong.
 9. **Statistics.** These are computed post hoc from per-item records in `analysis.py`:
    - a Wilson 95% interval per condition;
@@ -452,6 +452,7 @@ If the source log `artifacts/logs/latest_2.log` exists locally, the command re-e
 
 ```text
 .
+├── .vscode/launch.json               # VS Code debug configuration
 ├── AGENTS.md                         # contributor and agent guidelines, protocol-affecting settings
 ├── ALS/                              # git submodule: Amortized Latent Steering reference code (arXiv:2509.18116)
 ├── docs/

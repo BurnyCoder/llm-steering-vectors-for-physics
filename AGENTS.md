@@ -29,7 +29,7 @@ CUDA_VISIBLE_DEVICES="" uv run --group analysis physics-steering-assets
 
 Never hand-edit text between the README's `<!-- BEGIN:name -->` / `<!-- END:name -->` markers; change `assets.py` and rerun the command instead.
 
-The committed default `max_test_examples = 5` is already a smoke-sized run; raise it (the physics test split has 1,299 rows) for benchmark-quality runs, and consider lowering `train_generations_per_question` for faster smoke runs in `src/physics_steering_vectors/config.py`, then run `uv run physics-steering`. Restore protocol-affecting settings before benchmark-quality runs.
+The committed default `max_test_examples = 5` is already a smoke-sized run; set it to `None` to evaluate all 1,299 physics test rows for benchmark-quality runs, and consider lowering `train_generations_per_question` for faster smoke runs in `src/physics_steering_vectors/config.py`, then run `uv run physics-steering`. Restore protocol-affecting settings before benchmark-quality runs.
 
 ## Coding Style & Naming Conventions
 
