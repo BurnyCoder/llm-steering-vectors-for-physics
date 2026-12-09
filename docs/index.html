@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steering Vectors for Physics</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Interactive results: activation steering of Qwen2.5-0.5B-Instruct on MMLU-Pro physics (smoke test).">
+<!-- Plotly.js, pinned version, from jsDelivr: https://www.jsdelivr.com/package/npm/plotly.js-dist-min -->
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  /* Color roles follow the dataviz reference palette: series slots 1-3 for layers, fixed status colors for outcomes. */
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f5f6f8; --border: #e2e4e8;
+    --text: #191919; --text-2: #666666; --link: #1f6fd1;
+    --l6: #257de0; --l12: #f47230; --l18: #00b894; --base: #666666;
+    --good: #0aac23; --bad: #dc3c3d; --none: #9c9c9c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #232427; --border: #34363b;
+      --text: #efefef; --text-2: #9c9c9c; --link: #6aa8f0;
+      --l6: #338ced; --l12: #e76624; --l18: #00a888; --base: #9c9c9c;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #191919; --surface-2: #232427; --border: #34363b;
+    --text: #efefef; --text-2: #9c9c9c; --link: #6aa8f0;
+    --l6: #338ced; --l12: #e76624; --l18: #00a888; --base: #9c9c9c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--link); }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 1.3rem; margin: 40px 0 8px; }
+  .muted { color: var(--text-2); }
+  .banner { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .chart { width: 100%; min-height: 380px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  select { font: inherit; padding: 4px 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 8px; padding: 12px; font-size: 0.85rem; max-height: 320px; overflow-y: auto; }
+  img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  .legend span { display: inline-block; margin-right: 14px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steering Vectors for Physics</h1>
+  <div class="muted">Libor “Burny” Burian · <a href="https://github.com/BurnyCoder/llm-steering-vectors-for-physics">GitHub repository</a> ·
+    <a href="https://github.com/BurnyCoder/llm-steering-vectors-for-physics/blob/main/paper.pdf">paper (PDF)</a></div>
+
+  <div class="banner"><strong>Status: smoke test.</strong> <span id="scale"></span> Every number on this page is loaded from
+    <code>data/results.json</code>, which <code>physics-steering-assets</code> generates from the run log.</div>
+
+  <div class="grid2">
+    <div class="card"><strong>In plain language.</strong> We let a small AI model answer practice physics questions,
+      sorted its answers into right and wrong, and computed the average difference in its internal activations
+      (right minus wrong). While the model took the test, we added that difference back in, at different layers and strengths,
+      to see whether it would answer more questions correctly.</div>
+    <div class="card"><strong>Technically.</strong> We built a mean-difference steering vector (CAA/ActAdd-style, via the
+      <code>steering-vectors</code> library) from the model's own correctness-labeled zero-shot CoT samples on MMLU-Pro physics
+      validation questions, reading the last-token decoder-block activation. During greedy decoding on held-out test questions
+      we added α·v<sub>ℓ</sub> at every position. We report Wilson 95% intervals and exact McNemar tests against the unsteered baseline.</div>
+  </div>
+
+  <h2>Findings</h2>
+  <ul id="findings"></ul>
+
+  <h2>Accuracy by layer and multiplier</h2>
+  <p class="muted">Points are accuracy, and bars are Wilson 95% intervals. The dashed line and gray band show the unsteered baseline and its interval. Hover over a point for details.</p>
+  <div id="acc" class="chart"></div>
+
+  <h2>Every question, every condition: prediction vs. gold answer</h2>
+  <p class="legend muted"><span><i class="sw" style="background:var(--good)"></i>✓ correct</span>
+    <span><i class="sw" style="background:var(--bad)"></i>✗ wrong</span>
+    <span><i class="sw" style="background:var(--none)"></i>∅ no extractable answer</span> Hover over a cell to see the start and end of the model's output.</p>
+  <div id="grid" class="chart" style="min-height:520px"></div>
+
+  <h2>Output length</h2>
+  <p class="muted">Tokens generated per question, on a log scale. The dotted line marks <code>max_new_tokens</code>. Points on the line mean the output never ended on its own.</p>
+  <div id="len" class="chart"></div>
+
+  <h2>Read the outputs</h2>
+  <p>Condition <select id="cond"></select> Question <select id="q"></select></p>
+  <div id="meta" class="muted"></div>
+  <pre id="text"></pre>
+
+  <h2>Results table</h2>
+  <div class="scroll"><table id="table"></table></div>
+
+  <h2>Pipeline and animated sweep</h2>
+  <img src="figures/architecture.png" alt="Pipeline: offline vector construction from validation answers, online steered evaluation on test questions">
+  <p></p>
+  <img src="figures/steering_sweep.gif" alt="Animated sweep through all conditions">
+
+  <h2>Limitations</h2>
+  <p>This run has only a handful of test questions, a vector built from a few cross-question response pairs, and no random or
+    shuffled-label controls yet. Treat it as a pipeline check, not evidence for or against steering. See the
+    <a href="https://github.com/BurnyCoder/llm-steering-vectors-for-physics#limitations">README</a> for the full list and the to-do plan.</p>
+</main>
+<script>
+(async function () {
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const data = await (await fetch("data/results.json")).json();
+  const meta = data.metadata, summaries = data.summaries, records = data.records;
+  const label = s => s.layer === null ? "baseline" : `L${s.layer} ×${s.multiplier}`;
+  const pct = v => `${Math.round(100 * v)}%`;
+  const base = summaries.find(s => s.layer === null);
+  const layerColor = { 6: css("--l6"), 12: css("--l12"), 18: css("--l18") };
+  const layout = extra => Object.assign({
+    paper_bgcolor: css("--surface"), plot_bgcolor: css("--surface"), font: { color: css("--text"), family: "system-ui, sans-serif" },
+    margin: { t: 20, r: 20, b: 60, l: 70 }, xaxis: { gridcolor: css("--border") }, yaxis: { gridcolor: css("--border") },
+    legend: { orientation: "h", y: 1.12 }, hoverlabel: { align: "left" }
+  }, extra);
+  const config = { displaylogo: false, responsive: true };
+
+  document.getElementById("scale").textContent =
+    `${meta.test_rows_evaluated} of ${meta.test_rows_available.toLocaleString()} physics test questions evaluated; vector built from ${meta.training_pairs} response pairs.`;
+  document.getElementById("findings").innerHTML = data.findings.map(f => `<li>${f}</li>`).join("");
+
+  // Accuracy chart: one trace per layer with asymmetric Wilson error bars, plus the baseline line and band.
+  const layers = [...new Set(summaries.filter(s => s.layer !== null).map(s => s.layer))];
+  const accTraces = layers.map((layer, i) => {
+    const rows = summaries.filter(s => s.layer === layer);
+    const off = (i - (layers.length - 1) / 2) * 0.06;
+    return {
+      type: "scatter", mode: "lines+markers", name: `layer ${layer}`, x: rows.map(s => s.multiplier + off), y: rows.map(s => s.accuracy),
+      marker: { size: 10, color: layerColor[layer], symbol: ["circle", "square", "triangle-up"][i % 3] }, line: { width: 2, color: layerColor[layer] },
+      error_y: { type: "data", symmetric: false, array: rows.map(s => s.ci_high - s.accuracy), arrayminus: rows.map(s => s.accuracy - s.ci_low), color: layerColor[layer] },
+      customdata: rows.map(s => [label(s), s.correct, s.total, pct(s.ci_low), pct(s.ci_high), s.p_mcnemar.toFixed(2), s.no_answer, s.cap_hits]),
+      hovertemplate: "<b>%{customdata[0]}</b><br>%{customdata[1]}/%{customdata[2]} correct<br>95% CI %{customdata[3]}–%{customdata[4]}" +
+        "<br>McNemar p vs baseline %{customdata[5]}<br>no answer %{customdata[6]}, hit cap %{customdata[7]}<extra></extra>"
+    };
+  });
+  const xs = summaries.filter(s => s.multiplier !== null).map(s => s.multiplier);
+  const [x0, x1] = [Math.min(...xs) - 0.3, Math.max(...xs) + 0.3];
+  Plotly.newPlot("acc", accTraces, layout({
+    xaxis: { title: "steering multiplier α", tickvals: [...new Set(xs)], gridcolor: css("--border") },
+    yaxis: { title: `accuracy (n = ${base.total})`, range: [-0.03, 1.03], gridcolor: css("--border") },
+    shapes: [
+      { type: "rect", x0, x1, y0: base.ci_low, y1: base.ci_high, fillcolor: css("--base"), opacity: 0.12, line: { width: 0 } },
+      { type: "line", x0, x1, y0: base.accuracy, y1: base.accuracy, line: { color: css("--base"), dash: "dash", width: 2 } }
+    ],
+    annotations: [{ x: x1, y: base.accuracy, xanchor: "right", yanchor: "bottom", showarrow: false, text: `baseline ${base.correct}/${base.total}`, font: { color: css("--text-2") } }]
+  }), config);
+
+  // Per-item grid: z = 1 correct, 0 wrong, -1 no answer; hover shows gold, prediction, tokens, output excerpts.
+  const conds = summaries.map(s => s.condition);
+  const qs = [...new Map(records.map(r => [r.row_index, r])).values()].sort((a, b) => a.row_index - b.row_index);
+  const byKey = Object.fromEntries(records.map(r => [`${r.condition}|${r.row_index}`, r]));
+  const esc = t => (t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\s+/g, " ").slice(0, 160);
+  const z = [], text = [], hover = [];
+  for (const c of conds) {
+    const zr = [], tr = [], hr = [];
+    for (const q of qs) {
+      const r = byKey[`${c}|${q.row_index}`];
+      zr.push(r.prediction === null ? -1 : (r.is_correct ? 1 : 0));
+      tr.push(r.prediction === null ? "∅" : (r.is_correct ? "✓ " : "✗ ") + r.prediction);
+      hr.push(`<b>${r.label}</b> · Q${r.question_id} · gold ${r.gold} · predicted ${r.prediction ?? "none"}<br>${r.generated_tokens.toLocaleString()} tokens` +
+        `<br><i>start:</i> ${esc(r.head)}…<br><i>end:</i> …${esc((r.tail || "").slice(-160))}`);
+    }
+    z.push(zr); text.push(tr); hover.push(hr);
+  }
+  Plotly.newPlot("grid", [{
+    type: "heatmap", z, text, texttemplate: "%{text}", hovertext: hover, hovertemplate: "%{hovertext}<extra></extra>",
+    x: qs.map(q => `Q${q.question_id}<br>gold ${q.gold}`), y: summaries.map(label), xgap: 3, ygap: 3, showscale: false, zmin: -1, zmax: 1,
+    colorscale: [[0, css("--none")], [0.333, css("--none")], [0.334, css("--bad")], [0.666, css("--bad")], [0.667, css("--good")], [1, css("--good")]],
+    textfont: { color: "#ffffff" }
+  }], layout({ yaxis: { autorange: "reversed" }, xaxis: { side: "top" }, margin: { t: 60, r: 20, b: 20, l: 90 } }), config);
+
+  // Length chart: one point per item, log y, cap line.
+  const cap = meta.max_new_tokens;
+  const lenTraces = summaries.map(s => {
+    const items = records.filter(r => r.condition === s.condition);
+    return {
+      type: "scatter", mode: "markers", name: label(s), showlegend: false, x: items.map(() => label(s)), y: items.map(r => r.generated_tokens),
+      marker: { size: 9, color: s.layer === null ? css("--base") : layerColor[s.layer], line: { width: 1, color: css("--surface") } },
+      customdata: items.map(r => [r.question_id, r.gold, r.prediction ?? "none"]),
+      hovertemplate: `<b>${label(s)}</b> · Q%{customdata[0]}<br>%{y:,} tokens<br>gold %{customdata[1]}, predicted %{customdata[2]}<extra></extra>`
+    };
+  });
+  Plotly.newPlot("len", lenTraces, layout({
+    yaxis: { type: "log", title: "generated tokens (log scale)", gridcolor: css("--border") },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: cap, y1: cap, line: { color: css("--bad"), dash: "dot", width: 2 } }],
+    annotations: [{ xref: "paper", x: 0, y: Math.log10(cap), xanchor: "left", yanchor: "bottom", showarrow: false, text: `max_new_tokens = ${cap.toLocaleString()}` }]
+  }), config);
+
+  // Output reader.
+  const condSel = document.getElementById("cond"), qSel = document.getElementById("q");
+  condSel.innerHTML = summaries.map(s => `<option value="${s.condition}">${label(s)}</option>`).join("");
+  qSel.innerHTML = qs.map(q => `<option value="${q.row_index}">Q${q.question_id} (gold ${q.gold})</option>`).join("");
+  const show = () => {
+    const r = byKey[`${condSel.value}|${qSel.value}`];
+    document.getElementById("meta").textContent =
+      `Predicted ${r.prediction ?? "none"} · gold ${r.gold} · ${r.is_correct ? "correct" : "not correct"} · ${r.generated_tokens.toLocaleString()} tokens · ${r.chars.toLocaleString()} characters`;
+    document.getElementById("text").textContent = r.chars <= 600 ? r.head + (r.chars > 300 ? r.tail.slice(600 - r.chars) : "")
+      : `${r.head}\n\n[… ${(r.chars - 600).toLocaleString()} characters omitted …]\n\n${r.tail}`;
+  };
+  condSel.onchange = qSel.onchange = show; show();
+
+  // Results table (also the accessible, non-color view of every chart).
+  const head = ["Condition", "Correct / n", "Accuracy", "Wilson 95% CI", "Δ vs baseline", "McNemar p (Holm)", "No answer", "Hit cap", "Median tokens"];
+  document.getElementById("table").innerHTML = "<tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>" + summaries.map(s =>
+    `<tr><td>${label(s)}</td><td>${s.correct}/${s.total}</td><td>${pct(s.accuracy)}</td><td>${pct(s.ci_low)}–${pct(s.ci_high)}</td>` +
+    `<td>${Math.round(100 * s.delta_vs_baseline)} pp</td><td>${s.p_mcnemar === null ? "—" : `${s.p_mcnemar.toFixed(2)} (${s.p_holm.toFixed(2)})`}</td>` +
+    `<td>${s.no_answer}/${s.total}</td><td>${s.cap_hits}/${s.total}</td><td>${s.median_tokens.toLocaleString()}</td></tr>`).join("");
+})();
+</script>
+</body>
+</html>
