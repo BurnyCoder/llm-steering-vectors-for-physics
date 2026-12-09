@@ -1,0 +1,42 @@
+{
+  "config": "ExperimentConfig(model_id='Qwen/Qwen2.5-0.5B-Instruct', dataset_id='TIGER-Lab/MMLU-Pro', subject='physics', initial_prompt_url='https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/main/cot_prompt_lib/initial_prompt.txt', seed=0, fewshot_k=0, max_new_tokens=16384, max_test_examples=5, train_generations_per_question=4, train_temperature=0.8, train_top_p=0.95, layer_sweep=(6, 12, 18), multipliers=(0.5, 1.0, 1.5, 2.0), train_batch_size=1, steering_vector_dir='artifacts/steering_vectors', report_dir='artifacts/reports', log_level='DEBUG', log_full_text=True, log_file_path='artifacts/logs/latest.log', do_sample=False)",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset_id": "TIGER-Lab/MMLU-Pro",
+  "subject": "physics",
+  "initial_prompt_url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/main/cot_prompt_lib/initial_prompt.txt",
+  "seed": 0,
+  "fewshot_k": 0,
+  "max_new_tokens": 16384,
+  "max_test_examples": 5,
+  "train_generations_per_question": 4,
+  "train_temperature": "0.8",
+  "train_top_p": "0.95",
+  "train_batch_size": 1,
+  "steering_vector_dir": "artifacts/steering_vectors",
+  "report_dir": "artifacts/reports",
+  "log_level": "DEBUG",
+  "log_full_text": "True",
+  "log_file_path": "artifacts/logs/latest.log",
+  "do_sample": "False",
+  "validation_rows": 5,
+  "test_rows_available": 1299,
+  "test_rows_evaluated": 5,
+  "mined_positives": 5,
+  "mined_negatives": 15,
+  "mined_unparsable": 0,
+  "training_pairs": 5,
+  "positive_question_ids": [
+    "10",
+    "14"
+  ],
+  "started_at": "2026-06-01 00:47:42",
+  "finished_at": "2026-06-01 03:50:11",
+  "replication": {
+    "log": "run_20260613_005245_566351.log",
+    "items_compared": 41,
+    "identical_predictions": 41,
+    "conditions_compared": 9
+  },
+  "source_log": "latest_2.log",
+  "source_commit": "40a84d3"
+}

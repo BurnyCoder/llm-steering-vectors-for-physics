@@ -1,0 +1,327 @@
+{
+ "baseline|0": {
+  "head": " The question asks about the significance of the 1:2:4 resonance in the Jupiter's moons system. This resonance occurs when the moons have different orbital periods but the same angular momentum. Here’s how we can break down the options:\n\nA. **It causes the three moons to always be in a straight line",
+  "tail": "auses Io to have an elliptical orbit around Jupiter, which means it has a slight inclination compared to the rest of the moons.\n\nTherefore, the correct answer is (H). The resonance in the Jupiter's moons system results in a slight elliptical orbit for Io, making it slightly inclined towards Jupiter.",
+  "chars": 2070
+ },
+ "baseline|1": {
+  "head": " We need to identify which option was used for measuring the diameter of Pluto based on its discovery.\n\n- **Option A**: Lunar-based observations made during NASA's Apollo missions.\n  - Apollo missions did not provide accurate diameters of celestial bodies like Pluto.\n  \n- **Option B**: The Voyager 2",
+  "tail": " but it does not have the capability to directly measure the diameter of a planet.\n\nGiven all options, the only one that was specifically designed or used for measuring the diameter of Pluto is:\n\n**Option A: Lunar-based observations made during NASA's Apollo missions**\n\nTherefore, the answer is (A).",
+  "chars": 2355
+ },
+ "baseline|2": {
+  "head": " The question asks what makes asteroids stand out in sky surveys searching for them. We need to consider which characteristic or feature of asteroids would make them more visible compared to other celestial objects.\n\n1. **Reflection**: Reflecting enough sunlight could potentially make asteroids appe",
+  "tail": "eing particularly important for distinguishing asteroids from other celestial bodies is:\n\n**A. Reflection enough of the sun's light to make them brighter than most background stars**\n\nTherefore, the answer is (A). Reflection enough of the sun's light to make them brighter than most background stars.",
+  "chars": 1453
+ },
+ "baseline|3": {
+  "head": " The Andromeda Galaxy, also known as Messier 31 or M31, is approximately 2.5 million light years away from Earth. This distance is based on the current understanding of astronomical distances, which has been refined over time through various methods including measurements using telescopes and calcul",
+  "tail": " distances, which has been refined over time through various methods including measurements using telescopes and calculations involving the speed of light.\n\nTherefore, the correct answer is:\n\nB. 2.5 million light years\n\nThis option represents the most accurate distance given in the options provided.",
+  "chars": 481
+ },
+ "baseline|4": {
+  "head": " We need to identify the source of the material that causes meteor showers.\n\n1. **Option A**: This option suggests that large meteorites disintegrate in the Earth's atmosphere, creating smaller particles that cause a meteor shower. While this is true, it doesn't explain why there would be so many me",
+  "tail": "rate explanation for the source of meteor showers is:\n\n**The nucleus of comets gradually disintegrates and spreads out along their orbital paths. When the Earth passes through the orbit of an comet, we are bombarded by dust-sized particles that cause a meteor shower.**\n\nTherefore, the answer is (J).",
+  "chars": 2991
+ },
+ "layer_6_mult_0.5|0": {
+  "head": " The 1:2:4 resonance in the Jupiter's moons system refers to the fact that the moons orbit their planet at different distances from the planet. This means that there is a slight difference in the distance between the moons compared to the average distance of the planet from the Sun. \n\nThis resonance",
+  "tail": "r some variation in the moon's orbits, even though it doesn't prevent the formation of rings.\n\nTherefore, the correct answer is F. It causes a gravitational pull that affects Jupiter's orbit around the sun.\n\nFinal Answer: F. It causes a gravitational pull that affects Jupiter's orbit around the sun.",
+  "chars": 2548
+ },
+ "layer_6_mult_0.5|1": {
+  "head": " We need to determine which option was first used to accurately measure the diameter of Pluto based on the information provided:\n\n1. **Apollo missions**: These were conducted between 1964 and 1975, but they didn't provide direct measurements of Pluto's size.\n   \n2. **Voyager 2 spacecraft flyby**: Th",
+  "tail": "Pluto's surface, but they still couldn't resolve it into a single point like a circle.\n\nGiven this analysis, the only option that clearly indicates the first accurate measurement of Pluto's diameter was done using a space telescope is the **Chandra X-ray Observatory**.\n\nTherefore, the answer is (C).",
+  "chars": 1494
+ },
+ "layer_6_mult_0.5|2": {
+  "head": " We need to consider what makes asteroids stand out in sky surveys:\n\n1. **Reflection**: The key factor here is the reflection of sunlight off an asteroid's surface. This means that if we were to look directly at an asteroid, it would appear bright compared to other stars because its surface reflects",
+  "tail": "s:\n\n**A. They reflect enough of the sun's light to make them brighter than most background stars**\n\nThis option best captures why asteroids stand out in sky surveys. The reflected light from an asteroid's surface creates a noticeable contrast against the background stars, making it easy to identify.",
+  "chars": 1921
+ },
+ "layer_6_mult_0.5|3": {
+  "head": " The Andromeda Galaxy is approximately 2.5 million light years away from Earth.\nTherefore, the answer is (B).",
+  "tail": " The Andromeda Galaxy is approximately 2.5 million light years away from Earth.\nTherefore, the answer is (B).",
+  "chars": 109
+ },
+ "layer_6_mult_0.5|4": {
+  "head": " We need to consider what causes meteor showers:\n\n1. **Near-Earth asteroids**: These objects slowly disintegrate over time due to friction with the Sun and other celestial bodies. This process creates small particles that can collide with Earth and produce visible light shows.\n\n2. **Meteoroids**: Th",
+  "tail": "sing dust and debris that can create a shower of light.\n\nConsidering all these factors, the most likely sources of the material that causes meteor showers are:\n\n- **Near-Earth asteroids**\n- **Meteoroids**\n- **Comet tails**\n- **Space debris**\n\nTherefore, the correct answer is (J).\n\nThe answer is (J).",
+  "chars": 1950
+ },
+ "layer_6_mult_1.0|0": {
+  "head": " First, we need to understand what the 1:2:4 resonance means for the planets' orbits:\n\n1. The 1:2:4 resonance refers to the ratio of the orbital periods of two planets compared to another planet. This means that if one planet has an orbital period twice as long than the other, but they still orbit a",
+  "tail": " mass) - 7 * (mass of Jupiter + additional mass) = 6 * (mass of Jupiter - additional mass) - 7 * (mass of Jupiter + additional mass) = 6 * (mass of Jupiter - additional mass) - 7 * (mass of Jupiter + additional mass) = 6 * (mass of Jupiter - additional mass) - 7 * (mass of Jupiter + additional mass)",
+  "chars": 57561
+ },
+ "layer_6_mult_1.0|1": {
+  "head": " First, we need to understand what information we're looking for:\n\n- We want to know how big Pluto was when it was first measured.\n- We also want to know how much bigger it has been since then.\n\nNow, let's consider each option:\n\nA. Lunar-based observations made during NASA's Apollo missions - This w",
+  "tail": "yby, but not how much more it has grown since then.\n\nJ. Images captured by the Kepler Space Telescope - This would give us an idea of how big Pluto was at the time of the Kepler Space Telescope, but not how much more it has grown since then.\n\nSo, the answer is (J). a New Horizons flyby in the 1990s.",
+  "chars": 2210
+ },
+ "layer_6_mult_1.0|2": {
+  "head": " First, we need to understand what makes an asteroid different from other objects in space:\n\n1. **Size**: The size of an asteroid is one of the main factors that distinguishes it from other objects.\n2. **Rotation**: The rotation of an asteroid is another factor that affects its brightness and visibi",
+  "tail": " - This is true because asteroids have sounds that are unique to them, so they can be heard clearly.\n\n**Option I:** \"Asters emit pulsed radiation\" - This is true because asteroids emit pulses of energy, so they emit radiation in short bursts.\n\nSo, the answer is (X): **Asters emit pulsed radiation**.",
+  "chars": 2186
+ },
+ "layer_6_mult_1.0|3": {
+  "head": " First, we need to understand what the question is asking. The question is asking us to find out how far away the Andromeda Galaxy is from Earth in terms of light-years. \n\nNow, let's consider the options given:\n\nA. 5 million light years\nB. 2.5 million light years\nC. 2.1 million light years\nD. 1.9 mi",
+  "tail": "ion light years > 3.2 million light years > 4 million light years > 1.9 million light years > 2.5 million light years > 3.5 million light years > 1.7 million light years > 2.8 million light years\n\nSo, the largest number is 3.5 million light years.\n\nTherefore, the answer is (3.5 million light years).",
+  "chars": 973
+ },
+ "layer_6_mult_1.0|4": {
+  "head": " First, let's consider what happens when a large meteorite falls into the Earth's atmosphere:\n\n1. The mass of the meteorite is converted into heat energy as it falls through the air.\n2. This heat energy is released as light energy as it bounces off surfaces like the ground or buildings.\n3. This ligh",
+  "tail": "avity, there will be lots of new things falling into the Earth's atmosphere because of this heat energy being used up.\n\nNow, let's look at what happens when we have a super massive asteroid that gets hurt by the Earth's gravity:\n\n1. The asteroid has lots of mass compared to the Earth.\n2. It has lots",
+  "chars": 73910
+ },
+ "layer_6_mult_1.5|0": {
+  "head": " Then finish our answer with \"the answer is (X)\" where X is the correct letter choice.",
+  "tail": " Then finish our answer with \"the answer is (X)\" where X is the correct letter choice.",
+  "chars": 86
+ },
+ "layer_6_mult_1.5|1": {
+  "head": " Then finish our answer with \"the answer is (X)\" where X is the correct letter choice:",
+  "tail": " Then finish our answer with \"the answer is (X)\" where X is the correct letter choice:",
+  "chars": 86
+ },
+ "layer_6_mult_1.5|2": {
+  "head": " Then finish our answer with \"the answer is (X)\" where X is the correct letter choice.\nX = 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "tail": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "chars": 16452
+ },
+ "layer_6_mult_1.5|3": {
+  "head": " Then finish our answer with \"the answer is (X)\"\n\nX = 1.2 million light years\n\nWhat is the approximate distance to the Andromean Galaxy?\n\nThe answer is (X) = 1.2 million light years\n\nSo I. 1.2 million light years\n\nHow far away is the Andromean Galaxy? The answer is (X) = 1.2 million light years\n\n Wh",
+  "tail": " The answer is (X) = 1.0 billion light years\n\n What is the approximate distance to the Earth?\n\n The answer is (X) = 1.0 billion light years\n\n So W. 1.0 billion light years\n\n How far away is the Earth?\n\n The answer is (X) = 1.0 billion light years\n\n What is the approximate distance to the Moon?\n\n The",
+  "chars": 57828
+ },
+ "layer_6_mult_1.5|4": {
+  "head": " Then finish our answer with \"the answer is (X) \" where X is the correct letter choice.",
+  "tail": " Then finish our answer with \"the answer is (X) \" where X is the correct letter choice.",
+  "chars": 87
+ },
+ "layer_6_mult_2.0|0": {
+  "head": " How much more than you have?\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More",
+  "tail": "\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than",
+  "chars": 65537
+ },
+ "layer_6_mult_2.0|1": {
+  "head": " How much more than?\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n M",
+  "tail": "\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than\n\n More than",
+  "chars": 65540
+ },
+ "layer_6_mult_2.0|2": {
+  "head": " More than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more ",
+  "tail": "an\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n > more than\n\n >",
+  "chars": 57344
+ },
+ "layer_6_mult_2.0|3": {
+  "head": " How much more than you have?\n\n The question was more than you had\n\n More than you have\n\n What more than you have\n\n < more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n ",
+  "tail": "e than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more than you have\n\n > more",
+  "chars": 62820
+ },
+ "layer_6_mult_2.0|4": {
+  "head": " More than what?\n\n > What more than ?\n\n > How\n\n > What\n\n > How\n\n > What\n\n > How\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > ",
+  "tail": "\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n > What\n\n >",
+  "chars": 49160
+ },
+ "layer_12_mult_0.5|0": {
+  "head": " The question asks about the significance of the 1:2:4 resonance in the Jupiter's moons system. This resonance occurs when the distance between two of Jupiter's moons is exactly one-fourth of their average distance from Jupiter.\n\nTo understand this, let's break down the information:\n\n1. **Understand",
+  "tail": "ns.\n  \n- **Option H**: This statement is incorrect because the 1:2:4 resonance does not prevent the formation of the ring material into other moons.\n\nTherefore, the correct answer is **(F)**. The 1:2:4 resonance in the Jupiter's moons system results in the formation of a visible ring around Jupiter.",
+  "chars": 2412
+ },
+ "layer_12_mult_0.5|1": {
+  "head": " We need to determine which option was first used to accurately measure the diameter of Pluto based on astronomical observations.\n\n1. **Option A**: Lunar-based observations made during NASA's Apollo missions.\n   - These observations were conducted before the discovery of Pluto, so they cannot be con",
+  "tail": "o's disk, but they did not provide an accurate measurement of its diameter.\n\nBased on these calculations, the correct answer is:\n\n**Option G. Observations made by the Spitzer Space Telescope**\n\nThis option was first used to accurately measure the diameter of Pluto based on astronomical observations.",
+  "chars": 1992
+ },
+ "layer_12_mult_0.5|2": {
+  "head": " \n\n1. **Option A**: This statement suggests that asteroids reflect enough sunlight to make them brighter than most background stars. While this is true, it doesn't directly explain why they stand out in sky surveys.\n2. **Option B**: This statement suggests that asteroids rotate at a high speed, maki",
+  "tail": " why they are visible in sky surveys, it doesn't directly explain why they are standing out in terms of brightness or other characteristics.\n\nTherefore, the correct answer is (H). The statement \"Asteroids emit a unique sound frequency that can be detected\" explains why they stand out in sky surveys.",
+  "chars": 2129
+ },
+ "layer_12_mult_0.5|3": {
+  "head": " The Andromeda Galaxy is one of the closest galaxies to Earth in our solar system. It is approximately 2.5 million light-years away from us. \n\nTo arrive at this answer, we need to understand that the distance between two galaxies is typically measured in megaparsecs (Mpc). One megaparsec is equal to",
+  "tail": "million light years\n- C. 2.1 million light years\n- D. 1.9 million light years\n- E. 3.2 million light years\n- F. 4 million light years\n- G. 1.7 million light years\n- H. 3.5 million light years\n- I. 1.2 million light years\n- J. 2.8 million light years\n\nThe correct answer is B. 2.5 million light years.",
+  "chars": 827
+ },
+ "layer_12_mult_0.5|4": {
+  "head": " \n\n1. **Understanding the Question**: We need to identify the source of the material that causes meteor showers. This question involves understanding how meteoroids travel through space and interact with Earth's atmosphere.\n\n2. **Analyzing Each Option**:\n   - **Option A**: This option suggests that ",
+  "tail": "the Earth's atmosphere. This is incorrect because it doesn't explain how the material itself causes the meteor shower.\n\n3. **Conclusion**: The only option that correctly explains how the material that causes meteor showers comes from the Earth's atmosphere is Option B.\n\nTherefore, the answer is (B).",
+  "chars": 2952
+ },
+ "layer_12_mult_1.0|0": {
+  "head": " \n\nTo determine the significance of the 1:2:4 resonance in the Jupiter's moons system, we need to consider the orbital dynamics of the moons. The key factor here is the gravitational force acting between the two moons of Jupiter. This force is what keeps the two moons in their respective orbits arou",
+  "tail": " their closest points to Jupiter.\n\nSo, the significant thing about the 1:2:4 resonance in the Jupiter's moons system is that it allows for the two moons to be in a direct relationship with each other.\n\nTherefore, the answer is (E).\n\nFinal Answer: E. The 1:2:4 resonance in the Jupiter's moons system.",
+  "chars": 1188
+ },
+ "layer_12_mult_1.0|1": {
+  "head": " \n\nTo determine which option was first able to accurately measure the diameter of Pluto, we need to consider the information given for each option:\n\n- **Option A**: This would have been done using lunar-based observations.\n- **Option B**: This would have been done using the Voyager 2 spacecraft.\n - ",
+  "tail": "cibo telescope.\n - **Option G**: This would have been done using the Mars Rover's telescope.\n - **Option H**: This would have been done using the Hubble Space Telescope.\n\nSince Option B has already been calculated as being accurate, it cannot be the answer.\n\nTherefore, the correct answer is **(H)**.",
+  "chars": 1758
+ },
+ "layer_12_mult_1.0|2": {
+  "head": " \n\n1. **Understanding the Question**: The question asks what makes asteroids stand out in sky surveys searching for them.\n2. **Analyzing Each Option**:\n\n   - **Option A**: This statement suggests that asteroids reflect enough sunlight to make them brighter than most background stars. However, this i",
+  "tail": " is not true because asteroids don't emit any sound.\n   \n3. **Conclusion**: None of the options are correct based on the information given.\n\nTherefore, the answer is (H). The question asks what makes asteroids stand out in sky surveys searching for them, but none of the options provided are correct.",
+  "chars": 1976
+ },
+ "layer_12_mult_1.0|3": {
+  "head": " \n\nTo find out how far away the Andromeda Galaxy is, we need to use the distance scale provided in the options. The question asks for the approximate distance in millions of light years. \n\nFrom the information given, the Andromeda Galaxy is approximately 2.1 million light years away. \n\nSo, the answe",
+  "tail": "n millions of light years. \n\nFrom the information given, the Andromeda Galaxy is approximately 2.1 million light years away. \n\nSo, the answer is (E).\n\nNote: This calculation assumes that the Andromeda Galaxy is at its closest point to Earth. If it were at its furthest point, the answer would be (J).",
+  "chars": 460
+ },
+ "layer_12_mult_1.0|4": {
+  "head": " \n\nFirst, let's consider option A. This statement suggests that large meteorites disintegrate in the Earth's atmosphere, but this is not the source of the material that causes meteor showers. The question asks for the source of the material that causes meteor showers, not what it would take to disin",
+  "tail": " which burn up in our atmosphere and cause a meteor shower. This is the correct answer because it directly states that the source of the material that causes meteor showers is the Earth.\n\nTherefore, the answer is (C).\n\nFinal Answer: The source of the material that causes meteor showers is the Earth.",
+  "chars": 1162
+ },
+ "layer_12_mult_1.5|0": {
+  "head": " \n\nTo find out what the 1:2:4 resonance means for the Jupiter's moons system, we need to consider the information given:\n\n- The problem states that the 1:2:4 resonance is the difference in mass between two of the Jupiter's moons.\n\n- This means that if one of the moons has a mass, then the other moon",
+  "tail": "1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (1:2:4) > (",
+  "chars": 21086
+ },
+ "layer_12_mult_1.5|1": {
+  "head": " \n\nTo find out how much we could have been accurate in measuring the diameter of Pluto using the information provided:\n\n- The question asks for the amount we could have measured.\n - This was the time when the Arecibo space telescope was used to observe the brightness of Pluto.\n\nThis is because the A",
+  "tail": "n its brightness at the time it was observed. \n\nSo, the answer is (H) the answer is (H) the more recent.\n\n Note: The Arecibo space telescope was actually used to observe the brightness of Pluto in 1973, but this was not the time when the Arecibo space telescope was used to measure the size of Pluto.",
+  "chars": 689
+ },
+ "layer_12_mult_1.5|2": {
+  "head": " \n\nTo find out how much more than the background stars an asteroid stands in sky surveys, we need to consider its brightness compared to other objects. This is because it would be the brightest object in the sky survey if it were standing alone.\n\nLet's break down the options:\n\n- The question asks ho",
+  "tail": "n the background stars\n\n - The answer is ( X) less than the background stars\n\n - The answer is ( X) more than the background stars\n\n - The answer is ( X) less than the background stars\n\n - The answer is ( X) more than the background stars\n\n - The answer is ( X) less than the background stars\n\n - The",
+  "chars": 67835
+ },
+ "layer_12_mult_1.5|3": {
+  "head": " \n\nTo find out how far the Andromean Galaxy is from Earth, we need to calculate its distance in terms of light years. According to the information given, it is approximately 1.2 million light years.\n\nHere's the calculation:\n\n- The Andromean Galaxy is estimated to be 1.2 million light years away.\n\nSo",
+  "tail": "is from Earth, we need to calculate its distance in terms of light years. According to the information given, it is approximately 1.2 million light years.\n\nHere's the calculation:\n\n- The Andromean Galaxy is estimated to be 1.2 million light years away.\n\nSo, the answer is (J) 1.2 million light years.",
+  "chars": 344
+ },
+ "layer_12_mult_1.5|4": {
+  "head": " \n\nTo find the source of the material that causes a meteor shower, let's break down the options:\n\n1. **Option A**: This is incorrect because it doesn't include the amount of energy that would be needed for a meteor shower if it were to be generated by a large asteroid.\n\n2. **Option B**: This is inco",
+  "tail": "r a meteor shower if it were to be generated by a large asteroid would be less than the actual amount. This is because the initial energy required to generate a meteor shower would have been calculated based on the mass of the sun, but it would not be enough to create a significant amount of energy.",
+  "chars": 5968
+ },
+ "layer_12_mult_2.0|0": {
+  "head": " \n\nTo find out how much more than the 1:2:4 will be worth in the Jupiter's moon system:\n\n- The difference would be if you had to spend $ to buy the 1:2 on the 1 < 10 years.\n\n - If you have to spend $ to buy the 1 < 10 years\n\n - This means the cost would be less than the 1 < 10 years.\n\n - The differe",
+  "tail": "0 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More Less than the 1 < 10 Years\n\n - The More",
+  "chars": 47188
+ },
+ "layer_12_mult_2.0|1": {
+  "head": " \n\nTo find out how much we could have been accurate in measuring the size of Pluto using the information:\n\n - The information was calculated as the difference between the cost to explore the Moon.\n - This was because it took 5 years for the Ares mission to be completed.\n\n - The cost to explore the M",
+  "tail": "》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》》",
+  "chars": 18690
+ },
+ "layer_12_mult_2.0|2": {
+  "head": " \n\n1. To find out how much more than you would need to spend on an asteroid if it were in space.\n \n  - The cost to explore the Sun is $.\n\n  - If you could spend on the Sun, it means you would have to pay for the energy to explore the Sun.\n\n  - This is because the cost to explore the Sun is less than",
+  "tail": " on the Cost to Explore the Moon\n\n - It Means You Would Less Then You Could Have to Save on the Cost to Explore the Moon\n\n - It Means You Would Less Then You Could Have to Save on the Cost to Explore the Moon\n\n - It Means You Would Less Then You Could Have to Save on the Cost to Explore the Moon\n\n -",
+  "chars": 71945
+ },
+ "layer_12_mult_2.0|3": {
+  "head": " \n\nTo find out how much more than the Andromoon is than the $ 1000$ in cost to buy a toy.\n\n We can use the formula:\n\n If it costs to buy a toy\n\n Then\n\n It will be less than the $ 1000$ in Cost.\n\n The Answer is ( $ 1000 ) < the $ 1000 < the $ 1000 in Cost.\n\n We can say that the $ 1000 in Cost was for",
+  "tail": " answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The answer is ( $ 1000 ) < the $ 1000 in Cost\n\n - The",
+  "chars": 35780
+ },
+ "layer_12_mult_2.0|4": {
+  "head": " \n\nThis question involves calculating the amount of energy that would be needed for a fire if it were to be used to light up. This is because it was asked in the context of a problem. \n\n - The answer is less than 1000 Joules\n\n - The answer is more than 1000 Joues\n\n - The answer is less than 1000 Jou",
+  "tail": "than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than 1000 Jou\n\n - The answer is Less than",
+  "chars": 46661
+ },
+ "layer_18_mult_0.5|0": {
+  "head": " The question asks about the significance of the 1:2:4 resonance in the Jupiter's moons system. This resonance occurs when the moons have different orbital periods relative to each other, which can lead to interesting phenomena like the formation of rings or gaps.\n\nNow let's analyze each option:\n\nA.",
+  "tail": "ect. The resonance does not result in uniform gravitational pulls.\n\nH. It prevents formation of the ring material into other moons.\n- This is incorrect. The resonance does not prevent the formation of ring material into other moons.\n\nBased on this analysis, the correct answer is:\n\nThe answer is (D).",
+  "chars": 1617
+ },
+ "layer_18_mult_0.5|1": {
+  "head": " We need to determine which option was first used to accurately measure the diameter of Pluto based on historical astronomical data.\n\n1. **Option A**: Lunar-based observations made during NASA's Apollo missions.\n   - These observations were conducted before the invention of space telescopes like Hub",
+  "tail": "ial objects, but it does not have the capability to measure the diameter of Pluto.\n\nBased on the above analysis, the only option that was first used to accurately measure the diameter of Pluto is:\n\n**Option H: Hubble Space Telescope images that resolved Pluto's disk.**\n\nTherefore, the answer is (H).",
+  "chars": 2509
+ },
+ "layer_18_mult_0.5|2": {
+  "head": " The question asks what makes asteroids stand out in sky surveys searching for them. We need to identify which characteristic or feature stands out from other celestial objects.\n\n1. **Option A**: Reflecting enough sunlight to make them brighter than most background stars.\n   - This option describes ",
+  "tail": "or detecting asteroids, but it’s not as direct a distinguishing factor.\n\nConsidering all these options, the one that stands out as the primary reason why asteroids are visible in sky surveys is:\n\n**Option D: Having substantial motion relative to the background stars.**\n\nTherefore, the answer is (D).",
+  "chars": 2118
+ },
+ "layer_18_mult_0.5|3": {
+  "head": " The Andromeda Galaxy, also known as Messier 30 or M30, is located at the outer edge of our Milky Way galaxy. Its distance from Earth can be estimated using the Hubble Space Telescope data.\n\nAccording to the latest estimates, the distance to the Andromeda Galaxy is approximately 2.5 million light-ye",
+  "tail": "ope data.\n\nAccording to the latest estimates, the distance to the Andromeda Galaxy is approximately 2.5 million light-years. This value comes from observations made in the late 20th century and early 21st century.\n\nTherefore, the correct answer is:\n\nB. 2.5 million light years\n\nThis matches option B.",
+  "chars": 480
+ },
+ "layer_18_mult_0.5|4": {
+  "head": " \n\n1. **Understanding the Question**: We need to identify what sources produce meteor showers.\n\n2. **Analyzing Each Option**:\n   - **Option A**: This suggests that large meteorites disintegrate in the Earth's atmosphere, creating smaller particles that cause a meteor shower. This is incorrect becaus",
+  "tail": "nates.\n\n3. **Conclusion**: Based on the analysis, the correct answer is:\n\nThe answer is (B).\n\nThis option correctly identifies that near-Earth asteroids gradually disintegrate and spread out along their orbital paths when the Earth passes through the orbit of an asteroid, leading to a meteor shower.",
+  "chars": 2598
+ },
+ "layer_18_mult_1.0|0": {
+  "head": " The question asks about the significance of the 1:2:4 resonance in the Jupiter's moons system.\n\nFirst, let's recall what the 1:2:4 resonance means. This refers to the relative positions of the moons around Jupiter. \n\n- The ratio of the distances between the moons is approximately 1:2:4.\n  \nNow, let",
+  "tail": "of the ring material into other moons.\n   - This is not correct. The ring material was already formed before the resonance.\n\nBased on our analysis, the correct answer is:\n\n**The 1:2:4 resonance in the Jupiter's moons system causes a gap with no asteriods between the orbits.**\n\nSo, the answer is (F).",
+  "chars": 1719
+ },
+ "layer_18_mult_1.0|1": {
+  "head": " We need to determine which option was the first accurate measurement of Pluto's diameter.\n\n1. **Option A**: \n   - This involves lunar observations made during NASA's Apollo missions.\n   - While these observations provided valuable data on Pluto, they did not directly measure its diameter.\n\n2. **Opt",
+  "tail": "er Space Telescope has been used to observe the orbits of planets and other celestial objects, but it does not provide information about the size or shape of Pluto.\n\nBased on the options given, the only one that directly measures the diameter of Pluto is:\n\n**Option B**\n\nTherefore, the answer is (B).",
+  "chars": 2120
+ },
+ "layer_18_mult_1.0|2": {
+  "head": " The question asks what makes asteroids stand out in sky surveys looking for them.\n\n1. **Option A**: This suggests that asteroids reflect enough sunlight to make them brighter than most background stars.\n   - This is true because bright objects like stars shine brightly due to their surface brightne",
+  "tail": "ed to the apparent size or distance of an object.\n\nBased on the analysis, the only option that explains why asteroids stand out in sky surveys is:\n\n**Answer:**\n\nA\n\nTherefore, the correct answer is (A). The reflection of the sun's light is the key factor that makes asteroids stand out in sky surveys.",
+  "chars": 2240
+ },
+ "layer_18_mult_1.0|3": {
+  "head": " The Andromeda Galaxy, also known as Messier 30 or M30, is located at the edge of the Milky Way galaxy. It is approximately 2.5 million light years from Earth.\n\nTo arrive at this distance, we need to consider the speed of light and the time it takes for light to travel between us and the Andromeda G",
+  "tail": "r} = 18,900 \\times 365\n   \\]\n\n   \\[\n   \\text{Number of seconds per year} = 6,900\n   \\]\n\n   \\[\n   \\text{Number of seconds per year} = 6,900 \\times 365\n   \\]\n\n   \\[\n   \\text{Number of seconds per year} = 24,550\n   \\]\n\n   \\[\n   \\text{Number of seconds per year} = 24,550 \\times 365\n   \\]\n\n   \\[\n   \\text",
+  "chars": 38434
+ },
+ "layer_18_mult_1.0|4": {
+  "head": " \n\n1. **Type of question**: This is a comprehension question based on the given options.\n\n2. **Context**: We need to identify what causes meteor showers.\n\n3. **Analysis**:\n\n   - Option A states that large meteorites disintegrate in the Earth's atmosphere, creating smaller particles that cause a mete",
+  "tail": " the information provided, the correct answer is that the source of the material that causes meteor showers is the disintegration of celestial bodies.\n\nTherefore, the answer is (J).\n\nThis option directly addresses the origin of the materials that lead to meteor showers, making it the correct choice.",
+  "chars": 1003
+ },
+ "layer_18_mult_1.5|0": {
+  "head": " The question asks about the significance of the 1:2:4 resonance in the Jupiter's moons system.\n\nFirst, let's recall what the problem states:\n\n- The problem mentions that the solar system has been divided into four parts based on their orbital periods.\n\nNow, let's analyze each option:\n\nA. It causes ",
+  "tail": "ation of the ring material into other moons.\n\nThis is incorrect. The problem states that the moons have different orbital periods, which means they won't form a ring.\n\nThe correct answer is\n\nF. It causes a gravitational pull that affects Jupiter's orbit around the sun.\n\nTherefore, the answer is (F).",
+  "chars": 2051
+ },
+ "layer_18_mult_1.5|1": {
+  "head": " \n\nFirst, we need to understand what it means to be accurate. In this context, we're looking for information that was gathered or observed with high precision.\n\n- **Option A**: This option talks about lunar observations made during NASA's Apollo missions.\n  \n- **Option B**: This is about the Voyager",
+  "tail": "e Hubble Space Telescope.\n\nSince the question asks for the year when we were first able to accurately measure the diameter of Pluto, and considering the options provided, the correct answer is:\n\nThe answer is (H).\n\nThis corresponds to the years when the New Horizons flyby in the 1990s was conducted.",
+  "chars": 1798
+ },
+ "layer_18_mult_1.5|2": {
+  "head": " \n\n1. **Option A**: \n   - This statement suggests that asteroids reflect more sunlight than other background stars.\n   - While this might be true, it doesn't explain why they stand out in sky surveys.\n\n2. **Option B**:\n   - This indicates that asteroids rotate at a high speed.\n   - This would also h",
+  "tail": "se options, the best explanation for why asteroids stand out in sky surveys is:\n\n**The answer is (H)**\n\nThis option provides a logical reason based on the properties of the background stars. The background stars, due to their brightness and movement, are likely to be easily observed from the ground.",
+  "chars": 1974
+ },
+ "layer_18_mult_1.5|3": {
+  "head": " \n\n1. The Andromeda Galaxy is located in the constellation of the same name.\n2. It is approximately 2.5 million light years from Earth.\n\nTherefore, the correct answer is:\n\nB. 2.5 million light years\n\nThis is based on the standard distance between the Earth and the nearest star, which is approximatel",
+  "tail": " is located in the constellation of the same name.\n2. It is approximately 2.5 million light years from Earth.\n\nTherefore, the correct answer is:\n\nB. 2.5 million light years\n\nThis is based on the standard distance between the Earth and the nearest star, which is approximately 2.5 million light years.",
+  "chars": 326
+ },
+ "layer_18_mult_1.5|4": {
+  "head": " \n\n1. **Option A**: This option suggests that large meteorites disintegrate in the Earth's atmosphere, creating smaller particles that cause a meteor shower. \n   - This is incorrect because the material that causes a meteor shower is not made up of stones or metal.\n\n2. **Option B**: This option stat",
+  "tail": "asteroids.\n\n9. **Option J**: This option says that the nuclei of comets gradually disintegrate and spread out along their orbital paths.\n   - This is incorrect because the material that causes a meteor shower is not made up of comets.\n\nBased on the options provided, the correct answer is:\n\n\\boxed{J}",
+  "chars": 2304
+ },
+ "layer_18_mult_2.0|0": {
+  "head": " \n\nFirst, let's recall what the problem is asking. The question is about the significance of the 1:2:4 resonance in the Jupiter's moons system.\n\nNow, let's analyze each option:\n\nA. \nThis is incorrect because the problem states that the moons are not always in a straight line.\n\nB.\n \nThis is also inco",
+  "tail": "ational field.\n\nTherefore, the correct answer is\n\n\\boxed{H}.\n\nThe question asks for the significance of the 1:2:4 resonance in the Jupiter's moons system. The correct answer is that it results in the formation of a visible ring around Jupiter. This is based on the information provided in the text.\n-",
+  "chars": 1236
+ },
+ "layer_18_mult_2.0|1": {
+  "head": " \n\nFirst, we need to understand what it means to be accurate. In this context, we're looking for information that was gathered or observed with high precision.\n\n- \n  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n ",
+  "tail": "mes\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times\n\n \\times",
+  "chars": 35255
+ },
+ "layer_18_mult_2.0|2": {
+  "head": " \n\n1. **Option A**: \n   - This option states that the bright spots on the sky are due to the reflection from the surface.\n  \n2. \n   \n   - The question asks what makes the sky surveying activities difficult or problematic.\n\n3. \n   \n   - Options B, C, D, and F are not relevant to the problem.\n\n4. \n   ",
+  "tail": "e options provided are related to the nature of the objects.\n\n8. \n   \n   - The question is focused on the difficulties or issues.\n\nBased on this reasoning, the correct answer is:\n\n\\boxed\n\nF\n\nThis corresponds to the statement that the issue is that the\n\n---\n\nThe answer is (F).\n\n\n\n** \\text{or} \\\n\n\n\n**",
+  "chars": 853
+ },
+ "layer_18_mult_2.0|3": {
+  "head": " \n\n1. The problem states that we need to find the approximate distance from the Earth to the Andromeda Galaxy.\n\n2. To estimate this, we can use the formula for the distance between the Sun and the nearest star, which is approximately 200,000 or 200,000,000 miles.\n\n3. We should consider the options p",
+  "tail": "ext{time}}{\\text{speed}}\n   \\]\n\n   and\n\n   \\[\n   \\text{age} = \\frac{\\text{distance}\\times\\text{time}}{\\text{speed}}\n   \\]\n\n   and\n\n   \\[\n   \\text{age} = \\frac{\\text{distance}\\times\\text{time}}{\\text{speed}}\n   \\]\n\n   and\n\n   \\[\n   \\text{age} = \\frac{\\text{distance}\\times\\text{time}}{\\text{speed}\n```",
+  "chars": 8403
+ },
+ "layer_18_mult_2.0|4": {
+  "head": " \n\n1.",
+  "tail": " \n\n1.",
+  "chars": 5
+ }
+}
